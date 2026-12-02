@@ -12,8 +12,10 @@ params = dict(
     author_email=data["author_email"],
     url=data["url"],
     tests_require=data["tests_require"],
-    extras_require={"test": data["tests_require"]},
+    # PY-PACKAGE-OPTIONAL-001 / ZT-PY-FILE-001: retain declared and test extras.
+    extras_require={**data.get("extras_require", {}), "test": data["tests_require"]},
     install_requires=data["install_requires"],
+    python_requires=data.get("python_requires"),
     package_dir={"": data["srcdir"]},
     packages=data["packages"],
     # py_modules=data["py_modules"],
@@ -26,4 +28,6 @@ params = dict(
 
 setup(**params)
 
-# sigil 5bc6bda9986e86ae31d730b7ff5f36fb
+# sigil e39deb145e3b76b63f9b824cf79c1de1
+# template-meta template-version=2.8
+# template-meta zuper-templating-version=17.6.2612021238

@@ -12,17 +12,59 @@ workflows:
         filters:
           tags:
             ignore: /.*/
+        name: test-py313-src-run-1-of-1
+        logical_job: test-313-src
+    - lint:
+        context: << pipeline.git.branch starts-with "z7-prod" and "z7-prod" or pipeline.git.branch starts-with "z7-stage" and "z7-stage" or pipeline.parameters.context_name >>
+        filters:
+          tags:
+            ignore: /.*/
+  lint-pr-ready:
+    jobs:
+    - lint-pr-ready:
+        context: << pipeline.git.branch starts-with "z7-prod" and "z7-prod" or pipeline.git.branch starts-with "z7-stage" and "z7-stage" or pipeline.parameters.context_name >>
+        filters:
+          tags:
+            ignore: /.*/
+  fresh:
+    jobs:
+    - lint-fresh:
+        context: << pipeline.git.branch starts-with "z7-prod" and "z7-prod" or pipeline.git.branch starts-with "z7-stage" and "z7-stage" or pipeline.parameters.context_name >>
+        filters:
+          tags:
+            ignore: /.*/
+  tag-upload:
+    jobs:
+    - verify-series-branch:
+        context: << pipeline.git.branch starts-with "z7-prod" and "z7-prod" or pipeline.git.branch starts-with "z7-stage" and "z7-stage" or pipeline.parameters.context_name >>
+        filters:
+          branches:
+            only:
+            - /^z7-(stage|prod)-v[0-9]+$/
+          tags:
+            ignore: /.*/
+    - tag-upload:
+        context: << pipeline.git.branch starts-with "z7-prod" and "z7-prod" or pipeline.git.branch starts-with "z7-stage" and "z7-stage" or pipeline.parameters.context_name >>
+        requires:
+        - verify-series-branch
+        filters:
+          branches:
+            only:
+            - /^z7-(stage|prod)-v[0-9]+$/
+          tags:
+            ignore: /.*/
 jobs:
   test-313-src:
     environment:
       COLUMNS: '160'
-      PATH: /root/.local/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
+      PATH: /opt/ci-venv/bin:/root/.local/bin:/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
       CONTEXT_NAME: << pipeline.parameters.context_name >>
       DEPS_INSTALL_TIMEOUT: '10m'
       COVER_PACKAGES: pysnip,pysnip_tests
       TEST_PACKAGES: pysnip_tests
+      ZUPER_CIRCLE_LOGICAL_JOB: << parameters.logical_job >>
     docker:
-    - image: docker.io/${DOCKER_TARGET_ORG}/${DOCKER_REPO_PREFIX}zuper-ci-3.13:${Z_DISTRO}
+    - image: docker.io/zupermind/zuper-ci-3.13:z7-stage-v1@sha256:cd58a99a2464ebe7fdeef0e6ce131d1bfc8652c65f02c449ad58e57b5399b674
       auth:
         username: $DOCKER_IO_READONLY_USERNAME
         password: $DOCKER_IO_READONLY_TOKEN
@@ -33,16 +75,27 @@ jobs:
         name: Report tool versions
         command: |
           export PIP_INDEX_URL="${PIP_INDEX_URL_SRC}"
-          echo PIP_INDEX_URL="${PIP_INDEX_URL}"
           saferun --version
           zuper-rs-lint --version
           python3 --version
           python3 -m pip --version
     - run:
-        name: Avoid hosts unknown for Github
+        name: Pin the SSH host keys of GitHub
         command: |
+          # GitHub's published host keys (https://api.github.com/meta, "ssh_keys"). The entries are
+          # added to known_hosts, so that SSH keeps verifying the host; ~/.ssh/config is not touched.
+          set -euo pipefail
           mkdir -p ~/.ssh
-          echo -e "Host github.com\n\tStrictHostKeyChecking no\n" > ~/.ssh/config
+          chmod 700 ~/.ssh
+          touch ~/.ssh/known_hosts
+          for entry in \
+            'github.com ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIOMqqnkVzrm0SdG6UOoqKLsabgH5C9okWi0dh2l9GKJl' \
+            'github.com ecdsa-sha2-nistp256 AAAAE2VjZHNhLXNoYTItbmlzdHAyNTYAAAAIbmlzdHAyNTYAAABBBEmKSENjQEezOmxkZMy7opKgwFB9nkt5YRrYMjNuG5N87uRgg6CLrbo5wAdT/y6v0mKV0U2w0WZ2YB/++Tpockg=' \
+            'github.com ssh-rsa AAAAB3NzaC1yc2EAAAADAQABAAABgQCj7ndNxQowgcQnjshcLrqPEiiphnt+VTTvDP6mHBL9j1aNUkY4Ue1gvwnGLVlOhGeYrnZaMgRK6+PKCUXaDbC7qtbW8gIkhL7aGCsOr/C56SJMy/BCZfxd1nWzAOxSDPgVsmerOBYfNqltV9/hWCqBywINIR+5dIg6JTJ72pcEpEjcYgXkE2YEFXV1JHnsKgbLWNlhScqb2UmyRkQyytRLtL+38TGxkxCflmO+5Z8CSSNY7GidjMIZ7Q4zMjA2n1nGrlTDkzwDCsw+wqFPGQA179cnfGWOWRVruj16z6XyvxvjJwbz0wQZ75XK5tKSb7FNyeIEs4TT4jk+S4dhPeAUC5y+bDYirYgM4GC7uEnztnZyaVWQ7B381AK4Qdrwt51ZqExKbQpTUNn+EjqoTwvqNj4kqx5QUCI0ThS/YkOxJCXmPUWZbhjpCg56i+2aB6CmK2JGhn57K5mj0MNdBXA4/WnwH6XoPWJzK5Nyu2zB3nAZp+S5hpQs+p1vN1/wsjk='; do
+            if ! grep -qxF "${entry}" ~/.ssh/known_hosts; then
+              printf '%s\n' "${entry}" >> ~/.ssh/known_hosts
+            fi
+          done
     - run:
         name: Build statistics
         command: "set -x \nmkdir -p build-stats\n# image_name=`cat /.circleci-runner-config.json | jq -r .Job.docker[0].Image | envsubst`\n# registry_to_login=`echo ${image_name} | cut -d'/' -f1`\n# regctl registry login -u \"${DOCKER_USERNAME}\" -p \"${DOCKER_PASSWORD}\" \"${registry_to_login}\"\n\nlogical_job=${ZUPER_CIRCLE_LOGICAL_JOB:-${CIRCLE_JOB}}\n# regctl manifest get --format raw-body \"${image_name}\" > build-stats/jobs/${logical_job}/image-manifest.json\n# regctl image digest \"${image_name}\" > build-stats/jobs/${logical_job}/image-digest.txt\n# echo ${image_name} > build-stats/jobs/${logical_job}/image-name.txt\n\nmkdir -p build-stats/envs\nmkdir -p build-stats/jobs/${logical_job}\nmkdir -p build-stats/jobs/${logical_job}/envs\necho -n \"${Z_REQS_SHA:-not-present}\"     > build-stats/jobs/${logical_job}/envs/Z_REQS_SHA\necho -n \"${IMAGE_VCS_SHA:-not-present}\"  > build-stats/jobs/${logical_job}/envs/IMAGE_VCS_SHA\necho -n \"${IMAGE_NAME:-not-present}\"     > build-stats/jobs/${logical_job}/envs/IMAGE_NAME\necho -n \"${CONTEXT_NAME:-not-present}\"   > build-stats/jobs/${logical_job}/envs/CONTEXT_NAME\necho -n \"${PYTHONOPTIMIZE:-not-present}\" > build-stats/jobs/${logical_job}/envs/PYTHONOPTIMIZE\n"
@@ -50,39 +103,36 @@ jobs:
         path: build-stats
         destination: build-stats
     - run:
-        name: Install deps
+        name: Configure the Python package index
         command: |
-          export PIP_INDEX_URL="${PIP_INDEX_URL_SRC}"
-          echo PIP_INDEX_URL="${PIP_INDEX_URL}"
-          printf '%s\n' 'compmake-z7' 'zuper-commons-z7' 'zuper-utils-asyncio-z7' 'zuper-zapp-z7' > .requirements.txt
-          saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/install-deps --heartbeat 30s --stats-interval 5s -- timeout ${DEPS_INSTALL_TIMEOUT} python3 -m pip install -r .requirements.txt
-          rm .requirements.txt
+          printf 'export UV_DEFAULT_INDEX=%q\n' "${PIP_INDEX_URL_SRC:?}" >> "${BASH_ENV}"
     - run:
-        name: Install testing deps
+        name: Report lock tool versions
         command: |
-          export PIP_INDEX_URL="${PIP_INDEX_URL_SRC}"
-          echo PIP_INDEX_URL="${PIP_INDEX_URL}"
-          : > .requirements_tests.txt
-          saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/install-testing-deps --heartbeat 30s --stats-interval 5s -- timeout ${DEPS_INSTALL_TIMEOUT} python3 -m pip install -r .requirements_tests.txt
-          rm .requirements_tests.txt
+          uv --version
+          zuper-python-utils --version
+    - run:
+        name: Check the Python dependency lock
+        command: saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/check-lockfile --heartbeat 30s --stats-interval 5s -- zuper-python-utils check-lockfile
+    - run:
+        name: Install the locked dependencies
+        command: |
+          uv venv --python python3 --no-python-downloads .ci-venv
+          saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/install-locked-deps --heartbeat 30s --stats-interval 5s -- timeout ${DEPS_INSTALL_TIMEOUT} zuper-python-utils install-lockfile --python .ci-venv/bin/python
+          printf 'export VIRTUAL_ENV=%q\n' "${PWD}/.ci-venv" >> "${BASH_ENV}"
+          printf 'export PATH=%q:"${PATH}"\n' "${PWD}/.ci-venv/bin" >> "${BASH_ENV}"
     - run:
         name: Python stats
         command: |
-          export PIP_INDEX_URL="${PIP_INDEX_URL_SRC}"
-          echo PIP_INDEX_URL="${PIP_INDEX_URL}"
-          #pipdeptree >  build-stats/pipdeptree.txt
-          python3 -m pip  list   | sort | tee  build-stats/pip-list.txt
-          python3 -m pip  freeze | sort | tee  build-stats/pip-freeze.txt
-          python3 -m pip cache list | tee  build-stats/pip-cache.txt
+          uv pip list --python .ci-venv/bin/python | tee build-stats/pip-list.txt
+          uv pip freeze --python .ci-venv/bin/python | sort | tee build-stats/pip-freeze.txt
+    - run:
+        name: Install the project without dependencies
+        command: |
+          saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/install-project --heartbeat 30s --stats-interval 5s -- uv pip install --python .ci-venv/bin/python --no-deps --no-build-isolation --no-index --editable .
     - store_artifacts:
         path: build-stats
         destination: build-stats
-    - run:
-        name: setup.py develop
-        command: |
-          export PIP_INDEX_URL="${PIP_INDEX_URL_SRC}"
-          echo PIP_INDEX_URL="${PIP_INDEX_URL}"
-          saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/install-project --heartbeat 30s --stats-interval 5s -- python3 -m pip install -e . --prefix ~/.local --no-deps
     - run:
         name: Make docs
         command: |
@@ -117,7 +167,6 @@ jobs:
         name: pysnip_tests
         command: |
           export PIP_INDEX_URL="${PIP_INDEX_URL_SRC}"
-          echo PIP_INDEX_URL="${PIP_INDEX_URL}"
           test_list=.circleci/pysnip_tests.tests
           if [ ! -f "$test_list" ]; then
             echo "$test_list is absent; no tests selected"
@@ -133,6 +182,7 @@ jobs:
             echo "$TEST_MODULES is NOT empty"
           fi
           mkdir -p out/test-results
+          : > out/test-results/tests-selected
           xunit_output=$PWD/out/test-results/nose-${CIRCLE_NODE_INDEX}-pysnip_tests-xunit.xml
           saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/test-pysnip_tests --heartbeat 30s --stats-interval 5s -- timeout 30m nose2 --with-coverage --plugin nose2.plugins.junitxml --junit-xml --junit-xml-path ${xunit_output} $TEST_MODULES
     - run:
@@ -150,9 +200,19 @@ jobs:
     - run:
         name: Coverage report
         command: |
-          saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/coverage-combine --heartbeat 30s --stats-interval 5s -- coverage combine || true
-          saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/coverage-html --heartbeat 30s --stats-interval 5s -- coverage html -d out/coverage/${CIRCLE_NODE_INDEX} || true
-          saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/coverage-xml --heartbeat 30s --stats-interval 5s -- coverage xml || true
+          set -eu
+          if [ ! -f out/test-results/tests-selected ]; then
+            echo "No tests selected; no coverage to report or upload"
+            exit 0
+          fi
+          for data in .coverage.*; do
+            if [ -f "$data" ]; then
+              saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/coverage-combine --heartbeat 30s --stats-interval 5s -- coverage combine --append
+              break
+            fi
+          done
+          saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/coverage-html --heartbeat 30s --stats-interval 5s -- coverage html -d out/coverage/${CIRCLE_NODE_INDEX}
+          saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/coverage-xml --heartbeat 30s --stats-interval 5s -- coverage xml
     - store_artifacts:
         path: out/coverage
         destination: coverage
@@ -165,12 +225,216 @@ jobs:
     - run:
         name: CodeCov
         command: |
-          timeout 1m curl -O https://uploader.codecov.io/latest/linux/codecov || true
-          chmod +x codecov || true
-          timeout 1m ./codecov || true
-    resource_class: small.gen2
+          if [ ! -f out/test-results/tests-selected ]; then
+            echo "No tests selected; no coverage to report or upload"
+            exit 0
+          fi
+          saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/codecov-upload --heartbeat 30s --stats-interval 5s -- timeout 1m codecovcli upload-coverage --fail-on-error --disable-search --file coverage.xml
+    resource_class: zuper-ci-ns/c1m6
+    parameters:
+      logical_job:
+        type: string
+        default: test-313-src
+  lint:
+    environment:
+      ZUPER_RS_LINT_OUTPUT_DIR: out/zuper-rs-lint
+      ZUPER_RS_LINT_TEST_RESULTS_DIR: out/test-results
+    docker:
+    - image: docker.io/zupermind/zuper-rs-ci-checks:z7-stage-v1@sha256:fbf5a931bb18b3d06465545bb5fab33449bd5e8ac9b4e984e9e6fe65490069b5
+      auth:
+        username: $DOCKER_IO_READONLY_USERNAME
+        password: $DOCKER_IO_READONLY_TOKEN
+    resource_class: small
+    steps:
+    - checkout
+    - run:
+        name: Initialize Git submodules
+        command: zuper-rs-ci-tools initialize-git-submodules
+    - run:
+        name: Configure the Zuper registry
+        command: |
+          {
+            printf 'export CARGO_REGISTRIES_ZUPER_REGISTRY_INDEX=%q\n' "${CARGO_REGISTRY_READ_URL:?}"
+            printf 'export CARGO_REGISTRIES_ZUPER_REGISTRY_TOKEN=%q\n' "${CARGO_REGISTRY_TOKEN:?}"
+            printf 'export CARGO_REGISTRIES_ZUPER_REGISTRY_CREDENTIAL_PROVIDER=cargo:token\n'
+          } >> "${BASH_ENV}"
+    - run:
+        name: Report tool versions
+        command: |
+          saferun --version
+          zuper-rs-lint --version
+    - run:
+        name: Generate timeless lint reports
+        command: saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/lint --heartbeat 30s --stats-interval 5s -- zuper-rs-lint run --suite ci-timeless --html-report "${ZUPER_RS_LINT_OUTPUT_DIR}/report.html" --junit-report "${ZUPER_RS_LINT_TEST_RESULTS_DIR}/zuper-rs-lint.xml"
+    - store_test_results:
+        path: out/test-results
+    - store_artifacts:
+        path: out/zuper-rs-lint
+        destination: zuper-rs-lint
+    - store_artifacts:
+        path: out/saferun
+        destination: saferun
+  lint-pr-ready:
+    environment:
+      ZUPER_RS_LINT_OUTPUT_DIR: out/zuper-rs-lint
+      ZUPER_RS_LINT_TEST_RESULTS_DIR: out/test-results
+    docker:
+    - image: docker.io/zupermind/zuper-rs-ci-checks:z7-stage-v1@sha256:fbf5a931bb18b3d06465545bb5fab33449bd5e8ac9b4e984e9e6fe65490069b5
+      auth:
+        username: $DOCKER_IO_READONLY_USERNAME
+        password: $DOCKER_IO_READONLY_TOKEN
+    resource_class: small
+    steps:
+    - checkout
+    - run:
+        name: Initialize Git submodules
+        command: zuper-rs-ci-tools initialize-git-submodules
+    - run:
+        name: Configure the Zuper registry
+        command: |
+          {
+            printf 'export CARGO_REGISTRIES_ZUPER_REGISTRY_INDEX=%q\n' "${CARGO_REGISTRY_READ_URL:?}"
+            printf 'export CARGO_REGISTRIES_ZUPER_REGISTRY_TOKEN=%q\n' "${CARGO_REGISTRY_TOKEN:?}"
+            printf 'export CARGO_REGISTRIES_ZUPER_REGISTRY_CREDENTIAL_PROVIDER=cargo:token\n'
+          } >> "${BASH_ENV}"
+    - run:
+        name: Report tool versions
+        command: |
+          saferun --version
+          zuper-rs-lint --version
+    - run:
+        name: Resolve pull-request base context
+        command: zuper-rs-ci-tools resolve-pr-base
+    - run:
+        name: Generate pull-request readiness lint reports
+        command: saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/lint-pr-ready --heartbeat 30s --stats-interval 5s -- zuper-rs-lint run --suite pull-request --json-report "${ZUPER_RS_LINT_OUTPUT_DIR}/report.json" --html-report "${ZUPER_RS_LINT_OUTPUT_DIR}/report.html" --junit-report "${ZUPER_RS_LINT_TEST_RESULTS_DIR}/zuper-rs-lint.xml"
+    - store_test_results:
+        path: out/test-results
+    - store_artifacts:
+        path: out/zuper-rs-lint
+        destination: zuper-rs-lint
+    - store_artifacts:
+        path: out/saferun
+        destination: saferun
+  lint-fresh:
+    environment:
+      COLUMNS: '160'
+      ZUPER_RS_LINT_OUTPUT_DIR: out/zuper-rs-lint
+      ZUPER_RS_LINT_TEST_RESULTS_DIR: out/test-results
+    docker:
+    - image: docker.io/zupermind/zuper-ci-3.13:z7-stage-v1@sha256:cd58a99a2464ebe7fdeef0e6ce131d1bfc8652c65f02c449ad58e57b5399b674
+      auth:
+        username: $DOCKER_IO_READONLY_USERNAME
+        password: $DOCKER_IO_READONLY_TOKEN
+    resource_class: small
+    working_directory: ~/repo
+    steps:
+    - checkout
+    - run:
+        name: Report tool versions
+        command: |
+          saferun --version
+          zuper-rs-lint --version
+          python3 --version
+          uv --version
+          zuper-python-utils --version
+    - run:
+        name: Configure the Zuper registry
+        command: |
+          {
+            printf 'export CARGO_REGISTRIES_ZUPER_REGISTRY_INDEX=%q\n' "${CARGO_REGISTRY_READ_URL:?}"
+            printf 'export CARGO_REGISTRIES_ZUPER_REGISTRY_TOKEN=%q\n' "${CARGO_REGISTRY_TOKEN:?}"
+            printf 'export CARGO_REGISTRIES_ZUPER_REGISTRY_CREDENTIAL_PROVIDER=cargo:token\n'
+          } >> "${BASH_ENV}"
+    - run:
+        name: Configure the Python package index
+        command: |
+          printf 'export UV_DEFAULT_INDEX=%q\n' "${PIP_INDEX_URL_SRC:?}" >> "${BASH_ENV}"
+    - run:
+        name: Check the Python dependency lock
+        command: saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/check-lockfile --heartbeat 30s --stats-interval 5s -- zuper-python-utils check-lockfile
+    - run:
+        name: Generate fresh zuper-rs-lint reports
+        command: saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/lint --heartbeat 30s --stats-interval 5s -- zuper-rs-lint run --suite ci-fresh --html-report "${ZUPER_RS_LINT_OUTPUT_DIR}/report.html" --junit-report "${ZUPER_RS_LINT_TEST_RESULTS_DIR}/zuper-rs-lint.xml"
+    - store_test_results:
+        path: out/test-results
+    - store_artifacts:
+        path: out/zuper-rs-lint
+        destination: zuper-rs-lint
+    - store_artifacts:
+        path: out/saferun
+        destination: saferun
+  verify-series-branch:
+    environment:
+      COLUMNS: '160'
+    docker:
+    - image: docker.io/zupermind/zuper-rs-ci-checks:z7-stage-v1@sha256:fbf5a931bb18b3d06465545bb5fab33449bd5e8ac9b4e984e9e6fe65490069b5
+      auth:
+        username: $DOCKER_IO_READONLY_USERNAME
+        password: $DOCKER_IO_READONLY_TOKEN
+    resource_class: small
+    steps:
+    - checkout
+    - run:
+        name: Verify the branch may publish and its major equals the version major
+        command: zuper-rs-ci-tools verify-series-branch-major
+  tag-upload:
+    environment:
+      COLUMNS: '160'
+    docker:
+    - image: docker.io/zupermind/zuper-ci-3.13:z7-stage-v1@sha256:cd58a99a2464ebe7fdeef0e6ce131d1bfc8652c65f02c449ad58e57b5399b674
+      auth:
+        username: $DOCKER_IO_READONLY_USERNAME
+        password: $DOCKER_IO_READONLY_TOKEN
+    resource_class: small
+    working_directory: ~/repo
+    steps:
+    - checkout
+    - run:
+        name: Report tool versions
+        command: |
+          git --version
+          uv --version
+          zuper-python-utils --version
+    - run:
+        name: Create and push the release tag
+        command: |
+          : "${GH_TOKEN:?GH_TOKEN with repository contents write permission is required}"
+          mkdir -p out
+          # Override checkout's HTTPS-to-SSH rewrite and keep credentials out of URLs.
+          # The tagged commit and its LFS objects are already on the remote.
+          export GIT_TERMINAL_PROMPT=0 GIT_LFS_SKIP_PUSH=1 GIT_CONFIG_COUNT=3
+          export GIT_CONFIG_KEY_0=url.https://github.com/.insteadOf GIT_CONFIG_VALUE_0=https://github.com/
+          export GIT_CONFIG_KEY_1=credential.helper GIT_CONFIG_VALUE_1=
+          export GIT_CONFIG_KEY_2=credential.helper
+          export GIT_CONFIG_VALUE_2='!f() { test "$1" = get && printf "username=x-access-token\npassword=%s\n" "${GH_TOKEN}"; }; f'
+          zuper-python-utils tag \
+            --extra-tag-suffix "/${Z_DISTRO}-${Z_UNIVERSE}" \
+            --push "https://github.com/${CIRCLE_PROJECT_USERNAME}/${CIRCLE_PROJECT_REPONAME}.git" \
+            --structured-output out/release-tag.json
+    - run:
+        name: Configure the Python package index
+        command: |
+          printf 'export UV_DEFAULT_INDEX=%q\n' "${PIP_INDEX_URL_SRC:?}" >> "${BASH_ENV}"
+    - run:
+        name: Publish the release
+        command: |
+          if jq -e '.success.already_released' out/release-tag.json > /dev/null; then
+            echo "The version is released on an earlier commit; nothing to publish."
+            exit 0
+          fi
+          release_tag="$(jq -er '.success.tag | select(type == "string" and length > 0)' out/release-tag.json)"
+          saferun run --no-direnv --standalone --report-dir out/saferun/${CIRCLE_JOB}/node-${CIRCLE_NODE_INDEX}/publish --heartbeat 30s --stats-interval 5s -- \
+            zuper-python-utils publish \
+            --tag "${release_tag}" \
+            --extra-tag-suffix "/${Z_DISTRO}-${Z_UNIVERSE}" \
+            --archive source-wheel --archive bytecode-wheel:3.13 \
+            --structured-output out/release-publish.json
+    - store_artifacts:
+        path: out
+        destination: release
 
-# sigil e861bead30d1e5485fa88d5c780cac71
+# sigil 8c48a4e7178d769a543a8bad1cb06a57
 # template-meta agent-advice=Do not modify this file directly; it is autogenerated by zuper-templating from project.pp1.yaml. Modify project.pp1.yaml instead; direct changes require explicit user permission.
-# template-meta template-version=2.1
-# template-meta zuper-templating-version=8.36.2901010000
+# template-meta template-version=2.8
+# template-meta zuper-templating-version=17.6.2612021238

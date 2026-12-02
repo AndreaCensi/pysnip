@@ -1,0 +1,1031 @@
+created-by = "uv"
+environments = ["implementation_name == 'cpython' and platform_python_implementation == 'CPython' and python_version == '3.13' and python_full_version == '3.13.9' and implementation_version == '3.13.9' and sys_platform == 'darwin' and platform_machine == 'arm64' and os_name == 'posix' and platform_system == 'Darwin'"]
+lock-version = "1.0"
+requires-python = "==3.13.9"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "aiofiles"
+version = "25.1.0"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/aiofiles/25.1.0/aiofiles-25.1.0-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "abe311e527c862958650f9438e859c1fa7568a141b22abcd015e120e86a85695"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "aiohappyeyeballs"
+version = "2.7.1"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/aiohappyeyeballs/2.7.1/aiohappyeyeballs-2.7.1-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "9243213661e29250eb41368e5daa826fc017156c3b8a11440826b2e3ed376472"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "aiohttp"
+version = "3.14.5"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/aiohttp/3.14.5/aiohttp-3.14.5-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "efc21a454892828368b11c2c780de0ff8bc991f73f6b99c6b66e56205470929b"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/aiohttp/3.14.5/aiohttp-3.14.5-cp313-cp313-macosx_10_13_universal2.whl"
+
+[packages.wheels.hashes]
+sha256 = "c2c30484dd1417ef98b51021ffa2cc0d7f3c78918adaaaab7e70817335ab3e02"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/aiohttp/3.14.5/aiohttp-3.14.5-cp313-cp313-macosx_11_0_arm64.whl"
+
+[packages.wheels.hashes]
+sha256 = "e1cc2bfaee8c214f06080a7c7d5772419b8a1108e8e5349236189811823fb02a"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "aiosignal"
+version = "1.4.0"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/aiosignal/1.4.0/aiosignal-1.4.0-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "053243f8b92b990551949e63930a839ff0cf0b0ebbe0597b0f3fb19e1a0fe82e"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "annotated-types"
+version = "0.8.0"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/annotated-types/0.8.0/annotated_types-0.8.0-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "f072f4d804ea359e4eaf198b1af7a8b0943881a87f31bb764f8bf219bb9419e0"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "ansi2html"
+version = "1.9.5"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/ansi2html/1.9.5/ansi2html-1.9.5-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "fff3d25b149951474a688c7e22240f93e69ac5aa023c44ab5dce806befcba281"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "anyio"
+version = "4.16.0"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/anyio/4.16.0/anyio-4.16.0-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "c66ae634e0b8228396b801741beb3294326d4b6102f7bba4041c0dfb58c29026"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "async-timeout"
+version = "5.0.1"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/async-timeout/5.0.1/async_timeout-5.0.1-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "39e3809566ff85354557ec2398b55e096c8364bacac9405a7a1fa429e77fe76c"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "attrs"
+version = "26.1.0"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/attrs/26.1.0/attrs-26.1.0-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "c647aa4a12dfbad9333ca4e71fe62ddc36f4e63b2d260a37a8b83d2f043ac309"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "beautifulsoup4"
+version = "4.15.0"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/beautifulsoup4/4.15.0/beautifulsoup4-4.15.0-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "d6f88de62e1d4e38ecb1077eb9724cd0eff29d2a08ca16a401e9b9e93f117cf9"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "bio"
+version = "1.8.5"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/bio/1.8.5/bio-1.8.5-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "c301325077d5bcff3581d770aa2184ea51185fad5ff5abdeed08efedda556858"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "biopython"
+version = "1.88"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/biopython/1.88/biopython-1.88-cp313-cp313-macosx_11_0_arm64.whl"
+
+[packages.wheels.hashes]
+sha256 = "465caece761b9ec22e0dc63bb5969517c901587a27104c4f1cee69f414b4df2d"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "biothings-client"
+version = "0.5.1"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/biothings-client/0.5.1/biothings_client-0.5.1-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "8ca9e23887016eabda10054c3fcd1a2482271afac2e58e8399c5a6f841f1735d"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "certifi"
+version = "2026.11.20"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/certifi/2026.11.20/certifi-2026.11.20-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "7422df25243767b9877031a2248cb14d09ddac9beee846f4cef3d5c9191d488f"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "charset-normalizer"
+version = "3.5.3"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/charset-normalizer/3.5.3/charset_normalizer-3.5.3-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "96e268b0cbda016ac519513294fcd17032264085b600abaac58b93049477e132"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/charset-normalizer/3.5.3/charset_normalizer-3.5.3-cp37-abi3-macosx_10_9_universal2.whl"
+
+[packages.wheels.hashes]
+sha256 = "84356c7b7ddf090e3e4692cb99fc820e6189b5f6662ca7e8589f41095cc8efca"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/charset-normalizer/3.5.3/charset_normalizer-3.5.3-cp313-cp313-macosx_10_13_universal2.whl"
+
+[packages.wheels.hashes]
+sha256 = "499e4bbeb1e79b14756311a1d12cb88112f244423e152d80981d9bcaff3279fa"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "cloudpickle"
+version = "3.1.3"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/cloudpickle/3.1.3/cloudpickle-3.1.3-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "1654f4f18e416447210a63c5c25a135d65a292156aa5fa519dfa4baf7726dddb"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "coverage"
+version = "7.18.0"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/coverage/7.18.0/coverage-7.18.0-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "b4f867fe47373534b6caed43cbe3882a0f14766aa272e448a1cfc78595538185"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/coverage/7.18.0/coverage-7.18.0-cp313-cp313-macosx_11_0_arm64.whl"
+
+[packages.wheels.hashes]
+sha256 = "3b2ebbcaa57828ae51d08d3b07541a1eaee6b3538405dfd6e00566ba5fd305be"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "decorator"
+version = "5.3.2"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/decorator/5.3.2/decorator-5.3.2-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "d3fb2a434ac31e231d14175ecbda823d83f26b7e45270cd7cd4d0350264b79e2"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "dill"
+version = "0.4.1"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/dill/0.4.1/dill-0.4.1-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "1e1ce33e978ae97fcfcff5638477032b801c46c7c65cf717f95fbc2248f79a9d"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "frozenlist"
+version = "1.8.0"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/frozenlist/1.8.0/frozenlist-1.8.0-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "0c18a16eab41e82c295618a77502e17b195883241c563b00f0aa5106fc4eaa0d"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/frozenlist/1.8.0/frozenlist-1.8.0-cp313-cp313-macosx_10_13_universal2.whl"
+
+[packages.wheels.hashes]
+sha256 = "8d92f1a84bb12d9e56f818b3a746f3efba93c1b63c8387a73dde655e1e42282a"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/frozenlist/1.8.0/frozenlist-1.8.0-cp313-cp313-macosx_11_0_arm64.whl"
+
+[packages.wheels.hashes]
+sha256 = "f21f00a91358803399890ab167098c131ec2ddd5f8f5fd5fe9c9f2c6fcd91e40"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "gprofiler-official"
+version = "1.0.0"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/gprofiler-official/1.0.0/gprofiler_official-1.0.0-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "c582baf728e5a6cddac964e4085ca385e082c4ef0279e3af1a16a9af07ab5395"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "h11"
+version = "0.16.0"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/h11/0.16.0/h11-0.16.0-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "63cf8bbe7522de3bf65932fda1d9c2772064ffb3dae62d55932da54b31cb6c86"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "httpcore"
+version = "1.0.9"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/httpcore/1.0.9/httpcore-1.0.9-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "2d400746a40668fc9dec9810239072b40b4484b640a8c38fd654a024c7a1bf55"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "httpx"
+version = "0.29.0"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/httpx/0.29.0/httpx-0.29.0-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "6734dcf742ced6e8018e45d3f9f7728975b6b3e1085a24f3e2c056069d858bd1"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "idna"
+version = "3.20"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/idna/3.20/idna-3.20-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "ab7ae7122974553370f0bdb919e1a960b2cd1bc1ef0276416d896db81c14582c"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "immutabledict"
+version = "4.3.1"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/immutabledict/4.3.1/immutabledict-4.3.1-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "c9facdc0ff30fdb8e35bd16532026cac472a549e182c94fa201b51b25e4bf7bf"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "joblib"
+version = "1.6.0"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/joblib/1.6.0/joblib-1.6.0-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "3dbbf9f6e4b592a2357b854608e980fe6390d131d7a82f011a377ef2ebef7aba"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "lxml"
+version = "6.2.1"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/lxml/6.2.1/lxml-6.2.1-cp313-cp313-macosx_10_13_universal2.whl"
+
+[packages.wheels.hashes]
+sha256 = "759d057e3e59f5aace82069c7855016f5a0cb86e2fef517db1e64492efcd4bed"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "marko"
+version = "2.2.5"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/marko/2.2.5/marko-2.2.5-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "26380a6b037b5b49cec3847ee3585ba66f6782a4b9aec0d1216b7194ec5871ee"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "methodtools"
+version = "0.4.7"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/methodtools/0.4.7/methodtools-0.4.7-py2.py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "5e188c780b236adc12e75b5f078c5afb419ef99eb648569fc6d7071f053a1f11"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "multidict"
+version = "7.2.1"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/multidict/7.2.1/multidict-7.2.1-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "08ea94663d9e7c25d14d78222f7aee906c472d4837766bec62477c38f6e419dc"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/multidict/7.2.1/multidict-7.2.1-cp313-cp313-macosx_10_13_universal2.whl"
+
+[packages.wheels.hashes]
+sha256 = "57ac987ec5d26d89bbc48c03e486f659e1367d425c465552ac2e4c4af8219def"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/multidict/7.2.1/multidict-7.2.1-cp313-cp313-macosx_11_0_arm64.whl"
+
+[packages.wheels.hashes]
+sha256 = "4bebc9587cc29359e3b045518a7a09264fa882a7d165b0d143fdac8eeb7ea948"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "mygene"
+version = "3.2.2"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/mygene/3.2.2/mygene-3.2.2-py2.py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "18d85d1b28ecee2be31d844607fb0c5f7d7c58573278432df819ee2a5e88fe46"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "mypy-extensions"
+version = "1.2.0"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/mypy-extensions/1.2.0/mypy_extensions-1.2.0-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "993e7a20aa5671eb41a7132cf555af30062da99729601601b9a8382b11cae768"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "networkx"
+version = "3.7"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/networkx/3.7/networkx-3.7-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "e3fd2c13a7814cee3746340d8d7f8598a67f16a58bf47fb7f8793fab6efca1b0"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "nose2"
+version = "0.16.0"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/nose2/0.16.0/nose2-0.16.0-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "a637c508b1fff5882c5f0f573226abe6f43b2f8005fef8896f57174d7d0e0c31"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "numpy"
+version = "2.5.5"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/numpy/2.5.5/numpy-2.5.5-cp313-cp313-macosx_11_0_arm64.whl"
+
+[packages.wheels.hashes]
+sha256 = "7e71ac4284c700afa654e2d15b1b174166710dca932f24045e5dc92001b5bda0"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "outcome"
+version = "1.3.0.post0"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/outcome/1.3.0.post0/outcome-1.3.0.post0-py2.py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "e771c5ce06d1415e356078d3bdd68523f284b4ce5419828922b6871e65eda82b"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "packaging"
+version = "26.4"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/packaging/26.4/packaging-26.4-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "81383611a09c1bc0b08b76e0fd5829d7c6824c65b27a6aee339da133f4233ea2"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "pandas"
+version = "3.1.2"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/pandas/3.1.2/pandas-3.1.2-cp313-cp313-macosx_11_0_arm64.whl"
+
+[packages.wheels.hashes]
+sha256 = "7993f966066ad8d33e0011bc13937205e1a679fde3dae97a2f46c712dffce375"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "platformdirs"
+version = "4.14.9"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/platformdirs/4.14.9/platformdirs-4.14.9-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "d0d3a23e7ff282cfa94b77f5a22b81030dcb68ba0430f90c74f4bd8d090782ea"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "poetry-core"
+version = "2.5.0"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/poetry-core/2.5.0/poetry_core-2.5.0-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "98ee465b66f7e14bb9fbe68fb5e00d0cff184f036993ec94610ae4b5612f3add"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "pooch"
+version = "1.9.0"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/pooch/1.9.0/pooch-1.9.0-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "f265597baa9f760d25ceb29d0beb8186c243d6607b0f60b83ecf14078dbc703b"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "propcache"
+version = "0.5.4"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/propcache/0.5.4/propcache-0.5.4-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "62c60aec739ed00124573cce1178138fd690c7676352d67a37328c1cf51d7468"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/propcache/0.5.4/propcache-0.5.4-cp313-cp313-macosx_10_13_universal2.whl"
+
+[packages.wheels.hashes]
+sha256 = "36c0d9db44b523ef93d03341b1c42d69ff01d673c053d1b1c6c3a363bcaa39ba"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/propcache/0.5.4/propcache-0.5.4-cp313-cp313-macosx_11_0_arm64.whl"
+
+[packages.wheels.hashes]
+sha256 = "44149f46500a0a41b95b4d99c2e586a77319539730607b9892974a092788b111"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "psutil"
+version = "7.2.2"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/psutil/7.2.2/psutil-7.2.2-cp36-abi3-macosx_11_0_arm64.whl"
+
+[packages.wheels.hashes]
+sha256 = "1a7b04c10f32cc88ab39cbf606e117fd74721c831c98a27dc04578deb0c16979"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "pydantic"
+version = "2.14.4"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/pydantic/2.14.4/pydantic-2.14.4-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "653a2ad9f6d8858529c77c72717d0ea991d6c6837fe683246b2f4b2bbfc3fadc"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "pydantic-core"
+version = "2.50.5"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/pydantic-core/2.50.5/pydantic_core-2.50.5-cp313-cp313-macosx_11_0_arm64.whl"
+
+[packages.wheels.hashes]
+sha256 = "639a51931869c0594d8723b2f529c547db1aa33dc9571d001dc205d896170c08"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "pyinstrument"
+version = "5.1.4"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/pyinstrument/5.1.4/pyinstrument-5.1.4-cp313-cp313-macosx_10_13_universal2.whl"
+
+[packages.wheels.hashes]
+sha256 = "e2b40d36873a407efeae71db8eb564f8ccc11ee006a594fb91d7941b6f1caaec"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/pyinstrument/5.1.4/pyinstrument-5.1.4-cp313-cp313-macosx_11_0_arm64.whl"
+
+[packages.wheels.hashes]
+sha256 = "568f22917215600c769ea1d006847a7d95994f888b50405a33872caa48471dd4"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "pympler"
+version = "1.1"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/pympler/1.1/Pympler-1.1-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "5b223d6027d0619584116a0cbc28e8d2e378f7a79c1e5e024f9ff3b673c58506"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "python-dateutil"
+version = "2.9.0.post0"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/python-dateutil/2.9.0.post0/python_dateutil-2.9.0.post0-py2.py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "a8b2bc7bffae282281c8140a97d3aa9c14da0b136dfe83f850eea9a5f7470427"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "pytz"
+version = "2026.6"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/pytz/2026.6/pytz-2026.6-py2.py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "7fed3fee8fd6bd4a2b7b75a8d56021d0624127bf69bd5691f115db929ac570b3"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "pyyaml"
+version = "6.0.4"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/pyyaml/6.0.4/pyyaml-6.0.4-cp313-cp313-macosx_11_0_arm64.whl"
+
+[packages.wheels.hashes]
+sha256 = "9d4211f080920629a90c9e31c51e326fb70cfae38f18d4128b9913c23642bace"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "requests"
+version = "2.34.2"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/requests/2.34.2/requests-2.34.2-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "2a0d60c172f83ac6ab31e4554906c0f3b3588d37b5cb939b1c061f4907e278e0"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "setproctitle"
+version = "1.3.8"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/setproctitle/1.3.8/setproctitle-1.3.8-cp313-cp313-macosx_10_13_universal2.whl"
+
+[packages.wheels.hashes]
+sha256 = "a4a782f9ab26e662a890c1a7d865c452c83ed554de44aa83da35fa5bdcc79921"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/setproctitle/1.3.8/setproctitle-1.3.8-cp313-cp313-macosx_11_0_arm64.whl"
+
+[packages.wheels.hashes]
+sha256 = "d63adfa4be8f9dbac4be6b359e2a8eb15a733545ef613d02a12ae27a4d40e975"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "six"
+version = "1.17.0"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/six/1.17.0/six-1.17.0-py2.py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "4721f391ed90541fddacab5acf947aa0d3dc7d27b2e1e8eda2be8970586c3274"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "sniffio"
+version = "1.3.1"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/sniffio/1.3.1/sniffio-1.3.1-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "2f6da418d1f1e0fddd844478f41680e794e6051915791a034ff65e5f100525a2"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "sortedcontainers"
+version = "2.4.0"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/sortedcontainers/2.4.0/sortedcontainers-2.4.0-py2.py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "a163dcaede0f1c021485e957a39245190e74249897e2ae4b2aa38595db237ee0"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "soupsieve"
+version = "4.1.4"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/soupsieve/4.1.4/soupsieve-4.1.4-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "03bbb16915c1e13a4746fdc84a97e5999888aae3208516604d7bfc786aba0aef"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "tqdm"
+version = "4.70.1"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/tqdm/4.70.1/tqdm-4.70.1-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "c293e525e6fef9c20e8728fd4612df02a0aa31bb5fe91ecd93e123b1b7bffa73"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "trio"
+version = "0.34.0"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/trio/0.34.0/trio-0.34.0-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "6c7c9f49917694dcdcd5f67abd168df5599eca480d61f29854d17a61a75c2f05"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "typing-extensions"
+version = "4.16.0"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/typing-extensions/4.16.0/typing_extensions-4.16.0-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "481caa481374e813c1b176ada14e97f1f67a4539ce9cfeb3f350d78d6370c2e8"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "typing-inspection"
+version = "0.4.5"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/typing-inspection/0.4.5/typing_inspection-0.4.5-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "bc210535442b39e1bf2805e0c7a17dfd6a4ace760c84c7f7d16245d23a6b1c39"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "tzlocal"
+version = "5.4.5"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/tzlocal/5.4.5/tzlocal-5.4.5-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "ecab534f6d65d9deb4c4ea52c121ab6dd5958e9b878e71dcb102578269752454"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "urllib3"
+version = "2.8.0"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/urllib3/2.8.0/urllib3-2.8.0-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "0cf3cae568d36aa9576b28dfb35f11328f1cb974ca7647d9475ebb86c75ac6e3"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "urwid"
+version = "4.2.5"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/urwid/4.2.5/urwid-4.2.5-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "4b1cd9916d5a3bce1a6cfec8a4f157d287f2f05471df7d908f5ae9cee7eace5f"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "uvloop"
+version = "0.23.0"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/uvloop/0.23.0/uvloop-0.23.0-cp313-cp313-macosx_10_13_universal2.whl"
+
+[packages.wheels.hashes]
+sha256 = "2dcff2d69be43e6559e5dad2c5a7a2dbfb60e05a77311b6c4b7a4a8123d86c65"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "wcwidth"
+version = "0.9.5"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/wcwidth/0.9.5/wcwidth-0.9.5-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "ef205150ff317032d633de2d8ca26d03dc8d5ba6a00294f6acfd1d0cfe1365d6"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/wcwidth/0.9.5/wcwidth-0.9.5-cp310-abi3-macosx_11_0_arm64.whl"
+
+[packages.wheels.hashes]
+sha256 = "a7e0ccc62c7171a8f6b47f7127559e8d9fbfa36d36dfffefb409655dd669717d"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "webcolors"
+version = "25.10.0"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/webcolors/25.10.0/webcolors-25.10.0-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "032c727334856fc0b968f63daa252a1ac93d33db2f5267756623c210e57a4f1d"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "wirerope"
+version = "1.0.0"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/wirerope/1.0.0/wirerope-1.0.0-py2.py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "59346555c7b5dbd1c683a4e123f8bed30ca99df646f6867ea6439ceabf43c2f6"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "xtermcolor"
+version = "1.3"
+
+[packages.sdist]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/xtermcolor/1.3/xtermcolor-1.3.tar.gz"
+
+[packages.sdist.hashes]
+sha256 = "66dd9f4b1489ba8a24d5be746fbbd70ecbe55a9cc1795ab552e9734e14bdbcdd"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "yarl"
+version = "1.25.1"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/yarl/1.25.1/yarl-1.25.1-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "681c758b0490f9e96b78e5fa8e8dc6e648e9185bb6eaebe73183c33ea0c445f3"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/yarl/1.25.1/yarl-1.25.1-cp313-cp313-macosx_10_13_universal2.whl"
+
+[packages.wheels.hashes]
+sha256 = "25868beca8b6765f8f7d0e11fe6dd7c66dd4b0793b9500286d20cc92352126a5"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/yarl/1.25.1/yarl-1.25.1-cp313-cp313-macosx_11_0_arm64.whl"
+
+[packages.wheels.hashes]
+sha256 = "0f12afda4eea8c8994a76d4df1875c765194f5fbe8a9d197929ea303caee29ec"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "zuper-commons"
+version = "8.0.2612021847"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/zuper-commons/8.0.2612021847/zuper_commons-8.0.2612021847-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "0a07694f3390b70dc31a938dd4f124906e71b1262930b0451a1bcb1ca4f4224d"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "zuper-compmake"
+version = "8.1.2612021921"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/zuper-compmake/8.1.2612021921/zuper_compmake-8.1.2612021921-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "3b5a1e1ead57de3903b4a837ed69674ad1828aa1d22cc1ac5c1efad6f97a9060"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "zuper-html"
+version = "8.0.2612021850"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/zuper-html/8.0.2612021850/zuper_html-8.0.2612021850-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "7c9a1545bacaec694ba1341fad435be43a769367f1e6786a939d3f3c23ef0cbf"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "zuper-html-plus"
+version = "8.0.2612021853"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/zuper-html-plus/8.0.2612021853/zuper_html_plus-8.0.2612021853-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "d525fe18634cf822bbf98d38c371e2a4969d9924ea0e3c554cd8eded13131d1e"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "zuper-system-cmd"
+version = "8.0.2612021928"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/zuper-system-cmd/8.0.2612021928/zuper_system_cmd-8.0.2612021928-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "28910f6200a16bb4228e5a2cf95ea865781f1cf8a519e3b330fbf7db66d71af0"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "zuper-typing"
+version = "8.0.2612021850"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/zuper-typing/8.0.2612021850/zuper_typing-8.0.2612021850-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "31fd6de7042e0f6d682069866caebd5b566a10f34abbd2a52adf888f42c348ce"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "zuper-utils-asyncio"
+version = "8.0.2612021851"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/zuper-utils-asyncio/8.0.2612021851/zuper_utils_asyncio-8.0.2612021851-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "dd78c2d68a90fb8c15609d0556b411f57f701707e2266d3c733fd7db46a62098"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "zuper-utils-augres"
+version = "8.0.2612021854"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/zuper-utils-augres/8.0.2612021854/zuper_utils_augres-8.0.2612021854-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "0ba6b984064fca3bd98d622ec6dd5687f4f31ed09124c22d66070819eabb0969"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "zuper-utils-soup"
+version = "8.0.2612021849"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/zuper-utils-soup/8.0.2612021849/zuper_utils_soup-8.0.2612021849-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "0bed41d47598058063fcfc10bb958a9c766fc66f88fd9f2299a67bedd1cec893"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "zuper-utils-timing"
+version = "8.0.2612021850"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/zuper-utils-timing/8.0.2612021850/zuper_utils_timing-8.0.2612021850-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "06c3ed44d21554d51486f6f8f6f1600f88d6810473ea460081b8d3fd9e011274"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "zuper-utils-where"
+version = "8.0.2612021850"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/zuper-utils-where/8.0.2612021850/zuper_utils_where-8.0.2612021850-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "d014a2c73c7fb9a4d911e1634fa7e3bb99a78cec687dfdb5561b2d89844cc7ea"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "zuper-zapp"
+version = "8.0.2612021854"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/zuper-zapp/8.0.2612021854/zuper_zapp-8.0.2612021854-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "03f5d137bfe3244061607f161e263e1b8b87513f30ca05bbc9474c5c88e3be24"
+
+[[packages]]
+marker = "implementation_version == '3.13.9' and python_full_version == '3.13.9' and implementation_name == 'cpython' and os_name == 'posix' and platform_machine == 'arm64' and platform_python_implementation == 'CPython' and sys_platform == 'darwin'"
+name = "zuper-zapp-interfaces"
+version = "8.0.2612021854"
+
+[[packages.wheels]]
+url = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/packages/zuper-zapp-interfaces/8.0.2612021854/zuper_zapp_interfaces-8.0.2612021854-py3-none-any.whl"
+
+[packages.wheels.hashes]
+sha256 = "e63c31e30dec2a77a4d192dcb3efb915c33f9ad23f19c2bd12ad7d2c8a7193bc"
+
+[tool.zuper-python-utils]
+generator-version = "1.13.2611292224"
+platform = "aarch64-apple-darwin"
+python-version = "3.13.9"
+requirements = ["coverage~=7.16", "nose2~=0.16.0", "poetry-core>=1.0.0", "poetry-core~=2.5", "zuper-commons~=8.0", "zuper-compmake~=8.1", "zuper-utils-asyncio~=8.0", "zuper-zapp~=8.0"]
+resolver-version = "uv 0.13.5"
+source-project = "project.pp1.yaml"
+workflow-lock-sha256 = "154cda4f147d7c70ddf60d0d89555c88af4d207cc9f8d2fbc6e248ad005b5bbd"
+
+[tool.zuper-python-utils.workflow]
+descriptor = "project.pp1.yaml"
+index = "https://artifactory.zuper.ai/repository/pypi-virtual-stage-src/simple"
+input-sha256 = "a3a1f5b5d999f45d53b688cd7e74aca06b615302ba6e91e4054b45ce8a7f82d0"
+origin = "sources"
+platforms = ["aarch64-apple-darwin", "aarch64-unknown-linux-gnu", "x86_64-unknown-linux-gnu"]
+python-versions = ["3.13.9"]
+schema = 1

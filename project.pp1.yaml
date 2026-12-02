@@ -1,35 +1,31 @@
 ---
-package_name: PySnip-z7
+package_name: PySnip
 srcdir: src
 version_file: '1'
 modules:
 - pysnip
-
 install_requires:
-- compmake-z7
-- zuper-commons-z7
-- zuper-zapp-z7
-- zuper-utils-asyncio-z7
-
+- zuper-compmake~=8.1
+- zuper-commons~=8.0
+- zuper-zapp~=8.0
+- zuper-utils-asyncio~=8.0
 tests_require: []
-
 console_scripts:
   pysnip-make: pysnip:pysnip_make_main
-
-
 nose:
-  modules: ['*tests']
-
+  modules:
+  - '*tests'
 pypi:
   upload: []
-
 circleci:
   active: true
-  test_python_versions: ['3.13']
-  resource_class: small.gen2
-
-python_syntax_version: '3.12'
-
+  test_python_versions:
+  - '3.13'
+  more_packages:
+  - nose2~=0.16.0
+  - coverage~=7.16
+  - poetry-core~=2.5
+python_syntax_version: '3.13'
 url: https://github.com/AndreaCensi/pysnip
 author: Andrea Censi
 author_email: AndreaCensi@users.noreply.github.com

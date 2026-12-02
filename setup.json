@@ -1,13 +1,14 @@
 {
+  "python_requires": ">=3.13",
   "install_requires": [
-    "compmake-z7",
-    "zuper-commons-z7",
-    "zuper-utils-asyncio-z7",
-    "zuper-zapp-z7"
+    "zuper-commons~=8.0",
+    "zuper-compmake~=8.1",
+    "zuper-utils-asyncio~=8.0",
+    "zuper-zapp~=8.0"
   ],
   "tests_require": [],
   "srcdir": "src",
-  "package_name": "PySnip-z7",
+  "package_name": "PySnip",
   "entry_points": {
     "console_scripts": [
       "pysnip-make = pysnip:pysnip_make_main"
@@ -28,7 +29,7 @@
     "pysnip.script_utils",
     "pysnip.write_source"
   ],
-  "version": "7.2",
+  "version": "8.0",
   "author": "Andrea Censi",
   "author_email": "AndreaCensi@users.noreply.github.com",
   "url": "https://github.com/AndreaCensi/pysnip"
